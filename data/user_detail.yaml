@@ -1,0 +1,17 @@
+- case: 查询存在用户(admin)
+  userId: 1
+  expect_code: 200
+  expect_userName: admin
+  expect_deptId: 103
+  expect_has_data: true
+
+- case: 查询不存在的用户
+  userId: 99999
+  expect_code: 500
+  expect_has_data: false
+
+- case: userId为负数
+  userId: -1
+  expect_code: 500
+  expect_has_data: false
+
